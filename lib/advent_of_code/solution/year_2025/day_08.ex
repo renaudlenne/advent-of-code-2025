@@ -29,9 +29,9 @@ defmodule AdventOfCode.Solution.Year2025.Day08 do
           |> List.delete_at(largest_idx)
       end
     end)
-    |> Enum.sort_by(&length/1, :desc)
-    |> Enum.take(3)
     |> Enum.map(&length/1)
+    |> Enum.sort(:desc)
+    |> Enum.take(3)
     |> Enum.product()
   end
 
