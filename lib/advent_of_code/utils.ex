@@ -48,4 +48,26 @@ defmodule AdventOfCode.Utils do
     List.replace_at(map, y, Enum.at(map, y) |> List.replace_at(x, new_char))
   end
 
+  def point_in_polygon([x, y], polygon) do
+    if Enum.member?(polygon, [x, y]) do
+      true
+    else
+      polygon
+      |> Enum.chunk_every(2, 1, [hd(polygon)])
+      |> Enum.reduce(false, fn
+        [[x1, y1], [x2, y2]], inside when y > min(y1, y2) and y <= max(y1, y2) and x <= max(x1, x2) ->
+          x_intersect = (y - y1) * (x2 - x1) / (y2 - y1) + x1
+          if x1 == x2 or x <= x_intersect, do: !inside, else: inside
+        _edge, inside ->
+          inside
+      end)
+    end
+  end
+
+  def segments_intersect?([[x1_1, y1_1], [x2_1, y2_1]], [[x1_2, y1_2], [x2_2, y2_2]]) do
+    res = (y1_1 < y1_2 and y1_2 < y2_1) or (y2_1 < y1_2 and y1_2 < y1_1) and
+    (x1_1 < x1_2 and x1_2 < x2_1) or (x2_1 < x1_2 and x1_2 < x1_1)
+    IO.inspect({[[x1_1, y1_1], [x2_1, y2_1]], [[x1_2, y1_2], [x2_2, y2_2]], res}, charlists: :as_lists)
+  end
+
 end
